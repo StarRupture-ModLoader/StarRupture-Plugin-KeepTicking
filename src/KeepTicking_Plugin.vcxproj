@@ -269,6 +269,7 @@
     <ClInclude Include="plugin_helpers.h" />
     <ClInclude Include="sdk_helpers.h" />
     <ClInclude Include="hooks\pause_controller\pause_controller.h" />
+    <ClInclude Include="hooks\pause_controller\menu_pause_policy.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

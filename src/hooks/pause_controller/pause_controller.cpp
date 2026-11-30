@@ -3,6 +3,8 @@
 #include "plugin_interface.h"
 #include "sdk_helpers.h"
 #include "keepticking_fields.h"
+#include "menu_pause_policy.h"
+#include "plugin_config.h"
 #include <windows.h>
 
 namespace Hooks::PauseController
@@ -21,24 +23,46 @@ namespace Hooks::PauseController
 	// Resolved during OnPluginLoadHooks; 0 means the pattern missed on this build.
 	static uintptr_t    g_updatePauseAddr = 0;
 
+	// Game thread only. True when the game's UpdatePause ran on the last tick, or
+	// may have before the hook went in, so the world may still sit at pause speed.
+	static bool g_originalRanLastTick = true;
+
+	// Puts the world's time dilation back to 1.0. False when there is no world
+	// yet, so the caller tries again on the next tick.
+	static bool SetNormalSpeed()
+	{
+		SDK::UWorld* World = SDKHelpers::GetWorld();
+		if (!World)
+			return false;
+
+		SDK::AWorldSettings* WorldSettings = World->K2_GetWorldSettings();
+		float* timeDilation = KeepTickingFields::WorldSettingsTimeDilation.In(WorldSettings);
+		if (!timeDilation)
+			return false;
+
+		*timeDilation = 1.0f;
+		return true;
+	}
+
 	static void* __fastcall Detour_UpdatePause(void* thisPtr)
 	{
-		int32_t playerCount = SDKHelpers::GetPlayerCount();
+		const int32_t players = SDKHelpers::GetPlayerCount();
+		const bool pauseWhenAllInMenu = players > 0 && KeepTickingConfig::Config::PauseWhenAllInMenu();
+		const PauseDecision d = DecidePause(players, pauseWhenAllInMenu, g_originalRanLastTick);
 
-		if (playerCount <= 0)
+		bool restored = true;
+		if (d.restoreNormalSpeed)
+			restored = SetNormalSpeed();
+
+		if (d.callOriginal)
 		{
-			// No players online - skip pause logic and ensure time dilation is normal
-			SDK::UWorld* World = SDKHelpers::GetWorld();
-			if (World)
-			{
-				SDK::AWorldSettings* WorldSettings = World->K2_GetWorldSettings();
-				if (float* timeDilation = KeepTickingFields::WorldSettingsTimeDilation.In(WorldSettings))
-					*timeDilation = 1.0f;
-			}
-			return nullptr;
+			g_originalRanLastTick = true;
+			return Original_UpdatePause(thisPtr);
 		}
 
-		return Original_UpdatePause(thisPtr);
+		// A restore that could not write (no world yet) is tried again next tick.
+		g_originalRanLastTick = !restored;
+		return nullptr;
 	}
 
 	void Resolve(IPluginSelf* self, IPluginHookScanner* scanner)
@@ -98,6 +122,7 @@ namespace Hooks::PauseController
 			hookUtils->Remove(g_updatePauseHandle);
 			g_updatePauseHandle = nullptr;
 			Original_UpdatePause = nullptr;
+			g_originalRanLastTick = true;
 			LOG_INFO("[KeepTicking] UpdatePause hook removed");
 		}
 	}
