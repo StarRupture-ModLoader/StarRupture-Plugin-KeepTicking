@@ -19,6 +19,16 @@ Prevents a [StarRupture](https://store.steampowered.com/app/1631270/StarRupture/
 
 ---
 
+## Settings
+
+Edit `Plugins\config\KeepTicking.ini`.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `PauseWhenAllInMenu` (General) | `false` | Pause when every player is in the menu. Off by default: the world keeps running while players have the menu open. Set it to `true` for the game's normal pause. A change applies within a couple of seconds, no restart. |
+
+---
+
 ## Troubleshooting
 
 | Problem | Solution |
