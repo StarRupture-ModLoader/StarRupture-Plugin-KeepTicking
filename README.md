@@ -15,7 +15,7 @@ Prevents a [StarRupture](https://store.steampowered.com/app/1631270/StarRupture/
 
 3. After the first launch, edit `Plugins\config\KeepTicking.ini` and set `Enabled=1`.
 
-> **Requires [StarRupture-ModLoader](https://github.com/AlienXAXS/StarRupture-ModLoader)** to be installed first.
+> **Requires [StarRupture-ModLoader](https://github.com/StarRupture-ModLoader/StarRupture-ModLoader)** to be installed first.
 
 ---
 
@@ -30,7 +30,7 @@ Prevents a [StarRupture](https://store.steampowered.com/app/1631270/StarRupture/
 
 ## Building from Source
 
-Requires Visual Studio 2022 and the [StarRupture-Plugin-SDK](https://github.com/AlienXAXS/StarRupture-Plugin-SDK).
+Requires Visual Studio 2022 and the [StarRupture-Plugin-SDK](https://github.com/StarRupture-ModLoader/StarRupture-Plugin-SDK).
 
 Clone the repo, open `KeepTicking_Plugin.sln`, and build the `Server Release|x64` configuration. The output DLL will be placed in `build\Server Release\Plugins\`.
 
