@@ -4,9 +4,9 @@
 #include "Engine_classes.hpp"
 #include "plugin_map.h"
 
-// Every game function and every member of a game class the plugin takes from
-// the loader's map for the running game build (see plugin_map.h), under one
-// name each. Members are resolved once in OnPluginLoadHooks and read on the
+// The game function and the game members the plugin takes from the loader's
+// map for the running game build (see plugin_map.h), under one name each.
+// Members are resolved once in OnPluginLoadHooks and read on the
 // game thread with In(object), which is null when the object is null or the
 // member did not resolve. A rename in the map is a one-line edit here. The byte
 // pattern the plugin falls back on is in pause_controller.cpp.

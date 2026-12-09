@@ -72,8 +72,9 @@ namespace Hooks::PauseController
 		if (!self || !scanner)
 			return;
 
-		// Optional: a miss leaves the plugin loaded but inert, which is what the
-		// old scan-at-init path did. The loader still lists it for the user.
+		// Optional: a miss does not fail the scan itself, but the loader then
+		// reports the plugin as not loaded and refuses it, with the reason in
+		// ModLoader.log. Install() also logs the unresolved address.
 		//
 		// FUNCTION_START: a detour is written over this address, so it has to be
 		// a function's primary entry with room for the 14-byte jump. The
