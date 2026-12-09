@@ -1,4 +1,4 @@
 - The server no longer pauses when every player has the menu open. Machines and timers keep running. If you want the game's normal pause back, set PauseWhenAllInMenu=true in KeepTicking.ini; a change applies within a couple of seconds, no restart
 - Works on the new game build and on every current server build with the same file. KeepTicking now takes its game values from the mod loader's version object map (the version map), so a game update no longer needs a new KeepTicking
 - If the loader can't find what KeepTicking needs on a game build it doesn't know yet, the plugin is refused and ModLoader.log says why ("will NOT be loaded"). Update the mod loader and it works again
-- Needs mod loader v1.25.0 or newer; keep it up to date, because it carries the version map rows for each game build
+- Needs mod loader v1.25.0 or newer (v1.28.1 or newer on the new game build); keep it up to date, because it carries the version map rows for each game build

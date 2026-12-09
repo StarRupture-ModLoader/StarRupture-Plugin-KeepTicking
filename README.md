@@ -15,7 +15,7 @@ Prevents a [StarRupture](https://store.steampowered.com/app/1631270/StarRupture/
 
 3. After the first launch, edit `Plugins\config\KeepTicking.ini` and set `Enabled=1`.
 
-> **Requires [StarRupture-ModLoader](https://github.com/StarRupture-ModLoader/StarRupture-ModLoader) v1.25.0 or newer** to be installed first.
+> **Requires [StarRupture-ModLoader](https://github.com/StarRupture-ModLoader/StarRupture-ModLoader) v1.25.0 or newer** to be installed first. On the new game build, use v1.28.1 or newer.
 
 The same DLL works on the new game build and on every current server build. Its game values come from the mod loader's version object map (the version map), so a game update does not need a new KeepTicking. Keep the mod loader up to date: it carries the version map rows for each game build.
 
