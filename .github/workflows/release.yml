@@ -18,13 +18,13 @@ jobs:
       - name: Checkout Plugin SDK
         uses: actions/checkout@v4
         with:
-          repository: AlienXAXS/StarRupture-Plugin-SDK
+          repository: StarRupture-ModLoader/StarRupture-Plugin-SDK
           path: plugin-sdk
 
       - name: Checkout Game SDK
         uses: actions/checkout@v4
         with:
-          repository: AlienXAXS/StarRupture-Game-SDK
+          repository: StarRupture-ModLoader/StarRupture-Game-SDK
           path: game-sdk
 
       - name: Add MSBuild to PATH

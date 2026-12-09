@@ -16,7 +16,7 @@ static PluginInfo s_pluginInfo = {
 	"KeepTicking",
 	MODLOADER_BUILD_TAG,
 	"AlienX",
-	"Suppresses server pause logic to keep the world ticking at all times",
+	"Keeps the dedicated server ticking with no players online and, unless PauseWhenAllInMenu is set, while every player is in the Escape menu",
 	PLUGIN_INTERFACE_VERSION,
 	PLUGIN_TARGET_SERVER,
 	PLUGIN_GAME_BUILT_CL,

@@ -6,6 +6,7 @@
 #include "menu_pause_policy.h"
 #include "plugin_config.h"
 #include <windows.h>
+#include <atomic>
 
 namespace Hooks::PauseController
 {
@@ -23,9 +24,10 @@ namespace Hooks::PauseController
 	// Resolved during OnPluginLoadHooks; 0 means the pattern missed on this build.
 	static uintptr_t    g_updatePauseAddr = 0;
 
-	// Game thread only. True when the game's UpdatePause ran on the last tick, or
-	// may have before the hook went in, so the world may still sit at pause speed.
-	static bool g_originalRanLastTick = true;
+	// True when the game's UpdatePause ran on the last tick, or may have before
+	// the hook went in, so the world may still sit at pause speed. The detour
+	// runs on the game thread; Uninstall can run elsewhere, so it is atomic.
+	static std::atomic<bool> g_originalRanLastTick{true};
 
 	// Puts the world's time dilation back to 1.0. False when there is no world
 	// yet, so the caller tries again on the next tick.

@@ -22,7 +22,8 @@ namespace KeepTickingFields
 	inline auto WorldNetDriver             = KEEPTICKING_FIELD(UWorld, NetDriver);
 	inline auto NetDriverClientConnections = KEEPTICKING_FIELD(UNetDriver, ClientConnections);
 
-	// Reset to normal speed while nobody is online.
+	// Set back to normal speed when nobody is online, and once after the game's
+	// own pause ran while the menu pause setting is off.
 	inline auto WorldSettingsTimeDilation = KEEPTICKING_FIELD(AWorldSettings, TimeDilation);
 
 	// Asks the loader for every member above. False when any did not resolve;
