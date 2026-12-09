@@ -1,5 +1,4 @@
-- New setting PauseWhenAllInMenu. By default the server now keeps running when every connected player has the menu open; set it to true for the game's normal pause. Changes apply without a restart
-- KeepTicking now takes its game values from the mod loader's version object map (the version map), so the same DLL runs on every supported server build. On CL 127004, the current 0.3.5 server, it also finds the pause function by its own byte pattern. If neither the version map nor the pattern finds it on a newer server build, the plugin is refused and the log says why ("will NOT be loaded")
-- The three game members the idle check uses (the net driver, its client connections and the world's time dilation) are read through the game's reflection data instead of fixed offsets
-- Building: plain Debug and Release stop with an error that names the Server configurations
-- Needs mod loader v1.25.0 or newer
+- The server no longer pauses when every player has the menu open. Machines and timers keep running. If you want the game's normal pause back, set PauseWhenAllInMenu=true in KeepTicking.ini; a change applies within a couple of seconds, no restart
+- Works on the new game build and on every current server build with the same file. KeepTicking now takes its game values from the mod loader's version object map (the version map), so a game update no longer needs a new KeepTicking
+- If the loader can't find what KeepTicking needs on a game build it doesn't know yet, the plugin is refused and ModLoader.log says why ("will NOT be loaded"). Update the mod loader and it works again
+- Needs mod loader v1.25.0 or newer; keep it up to date, because it carries the version map rows for each game build
